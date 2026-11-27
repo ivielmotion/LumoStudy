@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SMA Definitivo · Laboratorio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Laboratorio aislado</p>
+        <h1>SMA Definitivo</h1>
+        <p>Prueba preguntas, respuestas y cobertura sin modificar LumoStudy.</p>
+      </header>
+
+      <section id="setup" class="card">
+        <h2>Preparar examen</h2>
+        <div class="form-grid">
+          <label>Curso<select id="courseSelect"></select></label>
+          <label>Evaluación<select id="providerSelect"></select></label>
+        </div>
+        <p id="providerNote" class="note"></p>
+        <p id="databaseStatus" class="database-status" role="status">Comprobando la base de datos del SMA...</p>
+        <div id="simulationBox" class="simulation-box">
+          <label>Resultado de prueba local<select id="simulationSelect">
+            <option value="demonstrated">Demostrada</option>
+            <option value="partial">Parcial</option>
+            <option value="not_demonstrated">No demostrada</option>
+            <option value="unclear">No clara</option>
+          </select></label>
+          <p>Este modo no usa IA: permite comprobar la secuencia y la adaptación sin consumir nada.</p>
+        </div>
+        <button id="startButton" class="primary">Iniciar examen</button>
+        <p id="setupError" class="error" role="alert"></p>
+      </section>
+
+      <section id="exam" class="card" hidden>
+        <div class="exam-topline"><span id="examTitle"></span><span id="progress"></span></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="question-context" id="courseLabel"></div>
+        <div class="question-context" id="lessonLabel"></div>
+        <p class="question-role" id="questionRole"></p>
+        <h2 id="questionPrompt"></h2>
+        <div id="choices" class="choices"></div>
+        <textarea id="answer" rows="7" placeholder="Escribe tu respuesta aquí..."></textarea>
+        <div class="actions">
+          <button id="submitButton" class="primary">Registrar respuesta</button>
+          <button id="nextButton" class="secondary" hidden>Siguiente pregunta</button>
+          <button id="closeButton" class="secondary" hidden>Cerrar examen</button>
+        </div>
+        <section id="feedback" class="feedback" hidden>
+          <h3 id="feedbackTitle"></h3>
+          <p id="feedbackReason"></p>
+          <div id="criteriaFeedback"></div>
+        </section>
+        <p id="examError" class="error" role="alert"></p>
+      </section>
+
+      <section id="result" class="card" hidden>
+        <p class="eyebrow">Resultado del examen</p>
+        <h2 id="resultTitle"></h2>
+        <p id="resultSummary"></p>
+        <div class="result-columns">
+          <div><h3>Demostrado</h3><ul id="demonstratedList"></ul></div>
+          <div><h3>Pendiente</h3><ul id="unresolvedList"></ul></div>
+        </div>
+        <button id="nextExamButton" class="primary">Preparar siguiente examen</button>
+        <button id="restartButton" class="secondary">Volver a elegir curso</button>
+        <p id="resultError" class="error" role="alert"></p>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

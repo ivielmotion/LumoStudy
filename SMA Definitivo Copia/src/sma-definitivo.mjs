@@ -1,0 +1,15 @@
+export { discoverLessons, makeSourceIndex, assertExpectedLessonFiles } from "./source-loader.mjs";
+export { validateQuestion, acceptQuestionCandidates } from "./question-gate.mjs";
+export { presentQuestion } from "./question-presentation.mjs";
+export { makeCoveragePlan, coverageFromQuestions, getUncoveredTargets, isPlanCovered } from "./coverage-plan.mjs";
+export { buildQuestionSet } from "./question-authoring.mjs";
+export { makeQuestionBlueprint, bindCandidatesToBlueprint } from "./question-blueprint.mjs";
+export { createCoverageState, isCoverageComplete, selectNextQuestion, evaluateAnswer } from "./adaptive-engine.mjs";
+export { evaluateExamAnswer } from "./adaptive-engine.mjs";
+export { createExamHistory, recordExam, wasQuestionUsed } from "./exam-history.mjs";
+export { planExam, planFirstExam, planNextExam } from "./exam-planner.mjs";
+export { startExam, currentQuestion, submitCurrentAnswer, closeExam } from "./exam-session.mjs";
+export { createLocalJudge, createApiJudge, getProviderStatus, createApiQuestionReviewer } from "./ai-provider.mjs";
+export { createApiCandidateProvider } from "./ai-provider.mjs";
+export { buildFollowUpQuestionSet } from "./follow-up-authoring.mjs";
+export { SMA_INTEGRATION_VERSION, makeExamStartPayload, makeExamReportPayload } from "./integration-contract.mjs";

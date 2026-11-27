@@ -1,0 +1,133 @@
+DIAGNÓSTICO DEL PROBLEMA DE LUMOARCADE
+Documento para analizar una posible solución
+
+FECHA: 23 de agosto de 2026
+
+1. PROBLEMA OBSERVADO
+
+LumoArcade está mostrando actividades aisladas en lugar de rondas completas de juego.
+
+En las capturas de una lección con aproximadamente 13 conceptos se observa lo siguiente:
+
+- Acrobacia Conceptual muestra una sola pareja: un término y una definición.
+- Matriz de Memoria muestra una sola pregunta, con un progreso de 0/1.
+- Las otras modalidades aparecen desactivadas porque la ronda actual no recibió actividades para ellas.
+- Flashcards muestra 4 tarjetas en la ronda actual, aunque el banco completo indica 7 flashcards.
+- El encabezado indica que existen 11 actividades Arcade en el banco completo, pero la ronda actual solo está usando 1 juego.
+
+El resultado es una experiencia que funciona técnicamente, pero no se siente como un juego. El estudiante no tiene suficientes elementos para comparar, relacionar, recordar ni responder con rapidez.
+
+2. QUÉ DEBERÍA OCURRIR
+
+La lección puede tener 13 conceptos, pero no es necesario mostrar los 13 al mismo tiempo. El sistema puede mantener una ventana interna de hasta 8 conceptos activos.
+
+Sin embargo, cada modalidad de LumoArcade debe recibir una ronda jugable, no una sola actividad:
+
+- Acrobacia Conceptual: varias parejas de conceptos, idealmente alrededor de 6 por ronda.
+- Velocidad de Evocación: varias afirmaciones, idealmente alrededor de 5 por ronda.
+- Matriz de Memoria: varias preguntas, idealmente alrededor de 5 por ronda.
+
+La cantidad debe reducirse solamente cuando realmente no existan suficientes conceptos o actividades válidas. No se debe considerar “completo” un juego que tiene una sola pareja o una sola pregunta cuando hay más contenido disponible.
+
+Los conceptos importantes, débiles o menos practicados deben tener prioridad. Los conceptos que ya hayan tenido buenos resultados pueden cambiar de formato en la siguiente ronda, pero eso no significa que el juego completo deba quedarse con una sola actividad.
+
+3. A QUÉ SE DEBE EL PROBLEMA
+
+La causa no parece ser principalmente visual. La pantalla está mostrando lo que recibió.
+
+El problema está en la forma en que se seleccionan y entregan las actividades:
+
+a) La rotación trabaja actividad por actividad
+
+El sistema actual intenta elegir como máximo una actividad evaluativa por concepto. Esto puede ser útil para no repetir demasiado un concepto en una misma sesión, pero no sirve directamente para construir una ronda de LumoArcade.
+
+Un juego como Acrobacia Conceptual necesita reunir varias parejas antes de abrirse. En cambio, el sistema puede elegir solamente una pareja y entregársela a la pantalla como si fuera una ronda completa.
+
+b) Una pareja de Match se trata como un juego completo
+
+Cada relación término-definición se guarda como una actividad independiente. Si la selección entrega una sola actividad Match, la pantalla solo puede mostrar una pareja: dos tarjetas.
+
+La pantalla no está fallando al mostrar dos tarjetas; el problema es que la selección anterior no le entregó más parejas para formar una ronda real.
+
+c) La comprobación de cobertura es demasiado débil
+
+El sistema actual comprueba que exista al menos una actividad Match y al menos una actividad Cloze cuando faltan. Esto permite que el paquete sea considerado válido aunque tenga:
+
+- un solo Match;
+- un solo Cloze;
+- o una sola actividad de una modalidad.
+
+La comprobación confirma que la modalidad existe, pero no confirma que tenga una cantidad suficiente para ser entretenida y pedagógicamente útil.
+
+d) El banco completo y la ronda actual están siendo confundidos
+
+El banco completo puede tener 11 actividades Arcade, pero la ronda actual puede recibir solo 1. Por eso el encabezado dice que hay contenido disponible, mientras la pantalla se siente vacía.
+
+El problema no es necesariamente que no exista contenido en el banco. El problema es que ese contenido no se está agrupando y entregando correctamente a cada juego.
+
+e) Las modalidades se desactivan cuando la ronda no recibe contenido
+
+La interfaz desactiva Matcher, Speed o Cloze cuando sus listas llegan vacías. Esto es técnicamente coherente, pero visualmente hace que una lección preparada parezca incompleta.
+
+La solución principal no debe ser maquillar esas pestañas. Primero hay que garantizar que la ronda reciba contenido suficiente y válido.
+
+4. MOTIVO ESENCIAL DEL FALLO
+
+El motivo esencial es un desacuerdo entre dos niveles distintos:
+
+- La rotación selecciona actividades individuales para conceptos individuales.
+- LumoArcade necesita grupos de actividades que formen una ronda de juego.
+
+En otras palabras, el sistema está utilizando una unidad demasiado pequeña. Está diciendo: “este concepto tiene una actividad”, cuando debería decir: “esta modalidad tiene una ronda formada por varias actividades relacionadas con los conceptos activos”.
+
+La rotación de conceptos no es el problema. La idea de rotar Quiz, Match, Speed y Cloze sigue siendo válida. El error es aplicar la rotación sin construir después una ronda jugable para cada modalidad.
+
+5. QUÉ NO PARECE SER LA CAUSA PRINCIPAL
+
+- No parece ser un problema de que falten nuevos juegos.
+- No parece ser un problema de la idea del SRS.
+- No parece ser un problema que deba resolverse con más elementos visuales.
+- No parece ser un problema que se solucione simplemente mostrando un mensaje al estudiante.
+- No conviene regenerar ni borrar los cursos existentes como primera solución.
+
+Primero hay que corregir la selección y agrupación de las actividades que ya existen.
+
+6. PUNTO QUE DEBE COMPROBARSE
+
+La lección tiene aproximadamente 13 conceptos, pero el banco muestra 7 flashcards. Esto puede tener dos explicaciones:
+
+- Si los 13 son objetivos reales que el estudiante debe dominar, el banco está incompleto.
+- Si algunos de los 13 son material de apoyo y solo 7 son conceptos principales, entonces las 7 flashcards podrían ser correctas.
+
+Esto debe verificarse antes de decidir cantidades definitivas. En ambos casos, una sola pareja de Match o una sola pregunta de Cloze sigue siendo insuficiente si hay más conceptos válidos disponibles.
+
+7. CRITERIOS QUE DEBERÍA CUMPLIR LA SOLUCIÓN
+
+La posible solución debería:
+
+1. Mantener la ventana interna de hasta 8 conceptos activos.
+2. Seleccionar primero conceptos importantes, débiles o poco practicados.
+3. Formar rondas completas por modalidad, en vez de entregar actividades sueltas.
+4. Usar aproximadamente 6 parejas para Acrobacia Conceptual cuando haya suficientes datos.
+5. Usar aproximadamente 5 preguntas para Speed y Matriz de Memoria cuando haya suficientes datos.
+6. Permitir que todos los conceptos válidos aparezcan progresivamente en distintas rondas.
+7. Mantener separado el resultado de cada concepto para que el dominio y el SRS sigan siendo correctos.
+8. Evitar repetir el mismo concepto innecesariamente dentro de una misma ronda.
+9. No inventar contenido que no esté respaldado por la lección.
+10. No añadir modalidades nuevas de LumoArcade en esta etapa.
+11. No añadir mensajes ni controles visibles sobre la rotación.
+12. Validar no solo que exista una modalidad, sino que tenga una ronda mínima jugable.
+13. Mantener el sistema rápido y separar la lógica en partes pequeñas, sin crear archivos excesivamente grandes.
+
+8. CONCLUSIÓN
+
+El sistema actual no está completamente vacío: existe un banco de actividades. Pero la entrega de ese banco a LumoArcade está mal organizada. Se está enviando una actividad individual como si fuera una ronda completa.
+
+Por eso Acrobacia Conceptual aparece con una sola pareja, Matriz de Memoria con una sola pregunta y las demás modalidades apagadas.
+
+La corrección principal debe ser convertir la selección de actividades en una selección de rondas jugables. La rotación de conceptos debe seguir funcionando por detrás, pero cada modalidad debe recibir suficientes elementos para cumplir su propósito.
+
+La pregunta para analizar una solución es:
+
+“¿Cómo podemos conservar la rotación interna por concepto, pero agrupar las actividades compatibles en rondas completas de LumoArcade, manteniendo la trazabilidad individual para dominio y SRS?”
+

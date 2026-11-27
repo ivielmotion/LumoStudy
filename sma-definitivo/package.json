@@ -1,0 +1,12 @@
+{
+  "name": "sma-definitivo-laboratorio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototipo independiente del SMA Definitivo para generar, validar y adaptar preguntas.",
+  "scripts": {
+    "demo": "node src/cli.mjs",
+    "test": "node --test test/*.test.mjs",
+    "web": "node src/web-server.mjs"
+  }
+}
